@@ -1,0 +1,188 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "parameters": {},
+          "waitOnCompletion": true,
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "pipelineId": "d36c2666-640b-a17c-4c0b-c042f884fadc",
+          "operationType": "InvokeFabricPipeline"
+        },
+        "externalReferences": {
+          "connection": "1c2ff6cc-054d-4571-b920-54724ad6d217"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "RunStructuredingestDataPipline",
+        "dependsOn": [
+          {
+            "activity": "Execute_Incremental_Ingestion",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "parameters": {},
+          "waitOnCompletion": true,
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "pipelineId": "83f56acd-a412-87bc-403f-73070a6ff41f",
+          "operationType": "InvokeFabricPipeline"
+        },
+        "externalReferences": {
+          "connection": "1c2ff6cc-054d-4571-b920-54724ad6d217"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "RunUnStructuredingestDataPipline",
+        "dependsOn": [
+          {
+            "activity": "RunStructuredingestDataPipline",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "9365f786-cf6e-872e-45a5-d2a61be29222",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Silver_Layer_Transfromation",
+        "dependsOn": [
+          {
+            "activity": "RunUnStructuredingestDataPipline",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "5870988b-f1d6-898d-4bf9-f640dccc02e3",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Gold_Layer_Transfromation",
+        "dependsOn": [
+          {
+            "activity": "Silver_Layer_Transfromation",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "parameters": {},
+          "waitOnCompletion": true,
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "pipelineId": "e1eb47ec-0c61-b00b-4b9e-75a89fe11204",
+          "operationType": "InvokeFabricPipeline"
+        },
+        "externalReferences": {
+          "connection": "1c2ff6cc-054d-4571-b920-54724ad6d217"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Execute_Incremental_Ingestion",
+        "dependsOn": []
+      },
+      {
+        "type": "MicrosoftTeams",
+        "typeProperties": {
+          "content": "<p>🟢 <b>PIPELINE EXECUTION SUCCESSFUL</b></p> <p style=\"color:green; font-size:20px; font-weight:bold;\">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p> <br/> <b>Status:</b> Success <br/><br/> <b>Pipeline:</b> @{pipeline().PipelineName} <br/><br/> <b>Message:</b> @{pipeline().PipelineName} ran successfully.",
+          "teamId": "5671cec9-6464-452f-8dd5-68bbf729ca15",
+          "channelId": "19:WAp8kyaPMTlXWP7d46KsjtFCX778MVDLImRGJKT8Y8A1@thread.tacv2",
+          "operationType": "SendMessageInChannel"
+        },
+        "externalReferences": {
+          "connection": "4c30fb96-4287-4647-babe-0c10a71dfb22"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Fabric_Success_Alert",
+        "dependsOn": [
+          {
+            "activity": "Gold_Layer_Transfromation",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "MicrosoftTeams",
+        "typeProperties": {
+          "content": "<p>🔴 <b>PIPELINE EXECUTION FAILED</b></p> <p style=\"color:red; font-size:20px; font-weight:bold;\">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p> <br/> <b>Status:</b> Failed <br/><br/> <b>Pipeline:</b> @{pipeline().PipelineName} <br/><br/> <b>Message:</b> @{pipeline().PipelineName} failed during execution. Please check the failed activity and pipeline run details.",
+          "teamId": "5671cec9-6464-452f-8dd5-68bbf729ca15",
+          "channelId": "19:WAp8kyaPMTlXWP7d46KsjtFCX778MVDLImRGJKT8Y8A1@thread.tacv2",
+          "operationType": "SendMessageInChannel"
+        },
+        "externalReferences": {
+          "connection": "4c30fb96-4287-4647-babe-0c10a71dfb22"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "MicrosoftTeams1",
+        "dependsOn": [
+          {
+            "activity": "Gold_Layer_Transfromation",
+            "dependencyConditions": [
+              "Failed"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

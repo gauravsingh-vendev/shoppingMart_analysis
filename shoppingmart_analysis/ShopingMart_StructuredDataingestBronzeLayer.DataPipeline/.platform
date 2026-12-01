@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "ShopingMart_StructuredDataingestBronzeLayer"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d36c2666-640b-a17c-4c0b-c042f884fadc"
+  }
+}

@@ -1,0 +1,31 @@
+table shoppingmart_gold_reviews
+	lineageTag: 3b098d35-268b-4569-893e-f5021bfd0a1d
+	sourceLineageTag: [dbo].[shoppingmart_gold_reviews]
+
+	column product_id
+		dataType: string
+		lineageTag: add066d2-8351-4f31-9086-dbdb535d780e
+		sourceLineageTag: product_id
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvgRating
+		dataType: double
+		lineageTag: 36ed65ba-f0e2-4b99-85c5-2c032b3b5b66
+		sourceLineageTag: AvgRating
+		summarizeBy: none
+		sourceColumn: AvgRating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition shoppingmart_gold_reviews = entity
+		mode: directLake
+		source
+			entityName: shoppingmart_gold_reviews
+			schemaName: dbo
+			expressionSource: 'DirectLake - ShoppingMart_GoldLayer'
+

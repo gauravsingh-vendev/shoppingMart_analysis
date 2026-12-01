@@ -1,0 +1,48 @@
+table shoppingmart_gold_weblogs
+	lineageTag: 1b6142ad-6f4e-4ee4-a10f-52ba8eb560f9
+	sourceLineageTag: [dbo].[shoppingmart_gold_weblogs]
+
+	column user_id
+		dataType: string
+		lineageTag: 342e287f-3329-4204-b33f-ef7622b49705
+		sourceLineageTag: user_id
+		summarizeBy: none
+		sourceColumn: user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column page
+		dataType: string
+		lineageTag: e71c13eb-13ee-47a8-bd5a-06b740d74d51
+		sourceLineageTag: page
+		summarizeBy: none
+		sourceColumn: page
+
+		annotation SummarizationSetBy = Automatic
+
+	column action
+		dataType: string
+		lineageTag: 891a1d6b-1357-4b2f-97b4-687cee36ad34
+		sourceLineageTag: action
+		summarizeBy: none
+		sourceColumn: action
+
+		annotation SummarizationSetBy = Automatic
+
+	column count
+		dataType: int64
+		formatString: 0
+		lineageTag: 0696cdf5-c6e2-4502-b911-51673d3ce9d3
+		sourceLineageTag: count
+		summarizeBy: none
+		sourceColumn: count
+
+		annotation SummarizationSetBy = Automatic
+
+	partition shoppingmart_gold_weblogs = entity
+		mode: directLake
+		source
+			entityName: shoppingmart_gold_weblogs
+			schemaName: dbo
+			expressionSource: 'DirectLake - ShoppingMart_GoldLayer'
+

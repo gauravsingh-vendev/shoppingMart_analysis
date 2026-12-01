@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "PL_Ingest_HealthcareAdmissions_Incremental"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e1eb47ec-0c61-b00b-4b9e-75a89fe11204"
+  }
+}

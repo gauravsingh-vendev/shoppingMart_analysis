@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB_RealEstate_API_Ingestion"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d36ba3d6-93c4-a901-40f1-296da19ed86d"
+  }
+}
