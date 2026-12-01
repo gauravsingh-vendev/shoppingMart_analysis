@@ -1,9 +1,0 @@
-expression 'DirectLake - ShoppingMart_GoldLayer' =
-		let
-		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/4c647f72-70d0-482f-b854-ea34f1b43707/4d3b6030-7332-4397-9005-7291d83dc30b", [HierarchicalNavigation=true])
-		in
-		    Source
-	lineageTag: 686ea75b-3a60-483c-bfa9-ef3451e833e0
-
-	annotation PBI_IncludeFutureArtifacts = False
-
